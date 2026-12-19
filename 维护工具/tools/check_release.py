@@ -43,7 +43,7 @@ def references(text):
 
 def is_ignored(path, root):
     rel = path.relative_to(root)
-    return any(part.startswith(".") or part in ("work", "node_modules", "__pycache__") for part in rel.parts)
+    return any(part.startswith(".") or part in ("work", "website", "node_modules", "__pycache__") for part in rel.parts)
 
 
 def check(root):
