@@ -106,8 +106,8 @@ test('closing through the native lifecycle resets scroll lock and reopening rese
 
 test('an exact section number precedes substring matches without changing keyword search', async () => {
   const matches = [
-    { title: '14.2 内存分配', href: 'chapter-14.html#142' },
-    { title: '4.2 进程 API', href: 'chapter-04.html#42-进程-api' },
+    { title: '第 14 章 插叙：内存操作 API', section: '第 14 章 插叙：内存操作 API\n14.2 内存分配', href: 'chapter-14.html#142' },
+    { title: '第 4 章 抽象：进程', section: '第 4 章 抽象：进程\n4.2 进程 API', href: 'chapter-04.html#42-进程-api' },
     { title: '4.2 进程 API', href: 'chapter-04.html' },
     { title: '4.20 Other', href: 'other.html' }
   ];
@@ -117,6 +117,6 @@ test('an exact section number precedes substring matches without changing keywor
   assert.equal(ranked[1].href, 'chapter-04.html#42-进程-api');
   assert.equal(ranked[2], matches[0]);
   assert.deepEqual(await dom.window.fuseSearch('信号量', {}, {}), matches);
-  assert.equal(matches[0].title, '14.2 内存分配', 'Original result array must not be mutated');
+  assert.equal(matches[0].title, '第 14 章 插叙：内存操作 API', 'Original result array must not be mutated');
   dom.window.close();
 });

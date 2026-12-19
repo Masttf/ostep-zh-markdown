@@ -8,7 +8,7 @@
       const results = await search.call(this, query, ...args);
       const number = typeof query === 'string' ? query.trim() : '';
       if (!/^\d+(?:\.\d+)+$/.test(number)) return results;
-      const exact = new RegExp(`^${number.replaceAll('.', '\\.')}($|\\s|[：:])`);
+      const exact = new RegExp(`^${number.replaceAll('.', '\\.')}($|\\s|[：:])`, 'm');
       const rank = item => exact.test(item.title || '') ? 2 : exact.test(item.section || '') ? 1 : 0;
       return [...results].sort((a, b) => {
         const difference = rank(b) - rank(a);
