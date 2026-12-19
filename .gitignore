@@ -1,0 +1,8 @@
+# Local source material and intermediate output.
+/work/
+/维护工具/tmp/
+/维护工具/sources/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
