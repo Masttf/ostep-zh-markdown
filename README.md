@@ -2,9 +2,9 @@
 
 面向正在学习《操作系统导论》（*Operating Systems: Three Easy Pieces*，简称 OSTEP）的读者，将官方公开的中文 PDF 全书整理为结构清晰、便于检索与做笔记的本地 Markdown 资料库。
 
-**[开始阅读：前言](前言/chapter.md) · [第 1 章 关于本书的对话](第01章-关于本书的对话/chapter.md) · [第 2 章 操作系统介绍](第02章-操作系统介绍/chapter.md) · [第 4 章 抽象：进程](第04章-抽象-进程/chapter.md)**
+**[开始阅读：前言](前言/chapter.md) · [第 1 章](第01章-关于本书的对话/chapter.md) · [虚拟化](第03章-关于虚拟化的对话/chapter.md) · [并发](第25章-关于并发的对话/chapter.md) · [持久性](第35章-关于持久性的对话/chapter.md) · [附录](附录A-关于虚拟机监视器的对话/chapter.md)**
 
-当前版本：**全书完整版（前言 + 第 1—50 章 + 附录 A—G，共 58 篇）**。
+当前版本：**v1.0（全书完整版：前言 + 第 1—50 章 + 附录 A—G，共 58 篇、161 张无损图表）**。
 
 ## 目录结构约定
 
@@ -71,7 +71,7 @@
 | 第 33 章 | [基于事件的并发（进阶）](第33章-基于事件的并发/chapter.md) |
 | 第 34 章 | [并发的总结对话](第34章-并发的总结对话/chapter.md) |
 
-### 第 3 部分：持久性
+### 第 3 部分：持久性（本地存储与文件系统）
 
 | 章节 | 标题 |
 | --- | --- |
@@ -86,6 +86,11 @@
 | 第 43 章 | [日志结构文件系统](第43章-日志结构文件系统/chapter.md) |
 | 第 44 章 | [数据完整性和保护](第44章-数据完整性和保护/chapter.md) |
 | 第 45 章 | [关于持久的总结对话](第45章-关于持久的总结对话/chapter.md) |
+
+### 第 3 部分：持久性（分布式系统）
+
+| 章节 | 标题 |
+| --- | --- |
 | 第 46 章 | [关于分布式的对话](第46章-关于分布式的对话/chapter.md) |
 | 第 47 章 | [分布式系统](第47章-分布式系统/chapter.md) |
 | 第 48 章 | [Sun 的网络文件系统（NFS）](第48章-Sun的网络文件系统NFS/chapter.md) |
@@ -112,6 +117,12 @@
 - 课程代码示例：[remzi-arpacidusseau/ostep-code](https://github.com/remzi-arpacidusseau/ostep-code)
 - 课后模拟作业：[remzi-arpacidusseau/ostep-homework](https://github.com/remzi-arpacidusseau/ostep-homework)
 - 课程实验项目：[remzi-arpacidusseau/ostep-projects](https://github.com/remzi-arpacidusseau/ostep-projects)
+
+## 本地阅读与使用
+
+使用支持 Markdown 预览的编辑器或阅读器（如 Obsidian、Typora、VS Code）打开根目录 `README.md`，即可按目录顺序阅读或全文检索。每章顶部和底部均提供「返回总目录 / 上一章 / 下一章」导航链接。
+
+复制或移动资料时请保留目录结构及各章 `assets/` 图片目录，以确保图片与跨章链接正常显示。
 
 ## 校验与维护
 
