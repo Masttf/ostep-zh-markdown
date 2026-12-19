@@ -341,7 +341,6 @@ def generate():
     ]
 
     site_url = resolve_site_url()
-    base_path = site_path(site_url)
     repo_url = resolve_repo_url()
     navbar = {
         'title': 'OSTEP 中文阅读',
@@ -391,7 +390,9 @@ def generate():
     shutil.copy2(HERE / 'styles/reader.css', OUT / 'styles.css')
     shutil.copy2(HERE / 'styles/local-fonts.scss', OUT / 'local-fonts.scss')
     shutil.copy2(HERE / 'scripts/reader.js', OUT / 'reader.js')
-    (OUT / 'reader.html').write_text(f'<script src="{base_path}reader.js" defer></script>\n', encoding='utf-8')
+    # Quarto rewrites root-relative /reader.js to a page-relative ./reader.js path,
+    # which works on both custom root domains and GitHub Pages subpaths.
+    (OUT / 'reader.html').write_text('<script src="/reader.js" defer></script>\n', encoding='utf-8')
     (OUT / 'manifest.json').write_text(
         json.dumps(
             {
