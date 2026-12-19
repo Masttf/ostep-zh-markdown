@@ -6,14 +6,16 @@
   if (typeof search === 'function') {
     window.fuseSearch = async function (query, ...args) {
       const results = await search.call(this, query, ...args);
+      if (!Array.isArray(results)) return results;
       const number = typeof query === 'string' ? query.trim() : '';
       if (!/^\d+(?:\.\d+)+$/.test(number)) return results;
+      const plain = value => (value || '').replace(/<[^>]+>/g, '');
       const exact = new RegExp(`^${number.replaceAll('.', '\\.')}($|\\s|[：:])`, 'm');
-      const rank = item => exact.test(item.title || '') ? 2 : exact.test(item.section || '') ? 1 : 0;
+      const rank = item => exact.test(plain(item.title)) ? 3 : exact.test(plain(item.section)) ? 2 : exact.test(plain(item.text)) ? 1 : 0;
       return [...results].sort((a, b) => {
         const difference = rank(b) - rank(a);
         if (difference || !rank(a)) return difference;
-        return Number(a.href.includes('#')) - Number(b.href.includes('#'));
+        return Number(String(a.href || '').includes('#')) - Number(String(b.href || '').includes('#'));
       });
     };
   }

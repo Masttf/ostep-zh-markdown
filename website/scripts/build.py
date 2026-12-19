@@ -203,20 +203,21 @@ def sidebar_sections(readme_path):
 def strip_pdf_from_guide(text):
     """Remove PDF columns and PDF-only rows from the generated guide page."""
     output = []
+    in_pdf_table = False
     for line in text.splitlines(keepends=True):
         stripped = line.strip()
         if stripped.startswith('|') and stripped.endswith('|'):
             cells = [c.strip() for c in stripped.strip('|').split('|')]
-            if len(cells) == 3 and (
-                cells[2] == '原版 PDF'
-                or set(cells[2]) <= {'-', ':'}
-                or '.pdf)' in cells[2]
-            ):
+            if len(cells) == 3 and cells[2] == '原版 PDF':
+                in_pdf_table = True
+            if in_pdf_table and len(cells) == 3:
                 if cells[1] == '—' and '.pdf)' in cells[2]:
                     continue
                 newline = '\n' if line.endswith('\n') else ''
                 output.append(f'| {cells[0]} | {cells[1]} |{newline}')
                 continue
+        else:
+            in_pdf_table = False
         output.append(line)
     return ''.join(output)
 

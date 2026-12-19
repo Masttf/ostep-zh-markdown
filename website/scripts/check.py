@@ -57,16 +57,20 @@ def main():
             target = (path.parent / unquote(parsed.path)).resolve() if parsed.path else path
             if parsed.path.startswith('/'):
                 rel = unquote(parsed.path)
-                if prefix != '/' and rel.startswith(prefix):
+                if prefix != '/':
+                    if not rel.startswith(prefix):
+                        refs += 1
+                        errors.append(f'{path.relative_to(site_root)}: root-relative ref outside {prefix}: {ref}')
+                        continue
                     rel = rel[len(prefix):]
-                target = (SITE / rel.lstrip('/')).resolve()
+                target = (site_root / rel.lstrip('/')).resolve()
             if target.is_dir():
                 target = target / 'index.html'
             refs += 1
             if not target.is_relative_to(site_root) or not target.exists():
-                errors.append(f'{path.relative_to(SITE)}: missing {ref}')
+                errors.append(f'{path.relative_to(site_root)}: missing {ref}')
             elif parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
-                errors.append(f'{path.relative_to(SITE)}: missing anchor {ref}')
+                errors.append(f'{path.relative_to(site_root)}: missing anchor {ref}')
 
     for source, asset in manifest['assets'].items():
         if asset.lower().endswith('.pdf'):
@@ -76,7 +80,7 @@ def main():
             errors.append(f'Asset missing or changed: {asset}')
 
     for pdf in SITE.rglob('*.pdf'):
-        errors.append(f'Unexpected PDF in built site: {pdf.relative_to(SITE)}')
+        errors.append(f'Unexpected PDF in built site: {pdf.resolve().relative_to(site_root)}')
 
     (HERE / 'build/check-report.json').write_text(
         json.dumps({'pages': len(pages), 'references': refs, 'errors': errors}, ensure_ascii=False, indent=2),

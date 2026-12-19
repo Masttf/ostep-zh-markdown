@@ -106,16 +106,18 @@ test('closing through the native lifecycle resets scroll lock and reopening rese
 
 test('an exact section number precedes substring matches without changing keyword search', async () => {
   const matches = [
-    { title: '第 14 章 插叙：内存操作 API', section: '第 14 章 插叙：内存操作 API\n14.2 内存分配', href: 'chapter-14.html#142' },
-    { title: '第 4 章 抽象：进程', section: '第 4 章 抽象：进程\n4.2 进程 API', href: 'chapter-04.html#42-进程-api' },
+    { title: '第 14 章 插叙：内存操作 API', section: '', text: '1<mark class="search-match">4.2</mark> malloc() 调用', href: 'chapter-14.html#本章目录' },
+    { title: '第 4 章 抽象：进程', section: '<mark class="search-match">4.2</mark> 进程 API', href: 'chapter-04.html#42-进程-api' },
     { title: '4.2 进程 API', href: 'chapter-04.html' },
+    { title: '第 4 章 抽象：进程', section: '', text: '4.1 抽象：进程\n<mark class="search-match">4.2</mark> 进程 API', href: 'chapter-04.html#本章目录' },
     { title: '4.20 Other', href: 'other.html' }
   ];
   const dom = page('', { search: async () => matches });
   const ranked = await dom.window.fuseSearch('4.2', {}, {});
   assert.equal(ranked[0].href, 'chapter-04.html');
   assert.equal(ranked[1].href, 'chapter-04.html#42-进程-api');
-  assert.equal(ranked[2], matches[0]);
+  assert.equal(ranked[2].href, 'chapter-04.html#本章目录');
+  assert.equal(ranked[3], matches[0]);
   assert.deepEqual(await dom.window.fuseSearch('信号量', {}, {}), matches);
   assert.equal(matches[0].title, '第 14 章 插叙：内存操作 API', 'Original result array must not be mutated');
   dom.window.close();
