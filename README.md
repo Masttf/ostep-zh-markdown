@@ -1,6 +1,6 @@
 # OSTEP 中文 Markdown 学习资料
 
-**[在线阅读](https://masttf.github.io/ostep-zh-markdown/)**
+**[在线阅读](https://masttf.github.io/ostep-zh-markdown/) · [下载 EPUB 电子书](https://github.com/Masttf/ostep-zh-markdown/releases/latest/download/ostep-zh.epub)**
 
 > **AI 辅助说明：** 本仓库的 Markdown 整理、排版校对、图表提取以及在线阅读网站搭建均在 AI 模型（Google Gemini / Antigravity）辅助下完成。尽管经过了多轮交叉核对与自动化脚本校验，仍难免存在个别疏漏，欢迎通过 Issue 或 PR 指正，也可结合仓库内的官方原版 PDF 对照阅读。
 
@@ -8,9 +8,9 @@
 
 面向正在学习《操作系统导论》（*Operating Systems: Three Easy Pieces*，简称 OSTEP）的读者，将官方公开的中文 PDF 全书整理为结构清晰、便于检索与做笔记的 Markdown 资料库，提供在线阅读网站，同时在仓库中收录全部官方中文原版 PDF 便于对照查阅。
 
-**[在线阅读](https://masttf.github.io/ostep-zh-markdown/) · [开始阅读：前言](前言/chapter.md) · [第 1 章](第01章-关于本书的对话/chapter.md) · [虚拟化](第03章-关于虚拟化的对话/chapter.md) · [并发](第25章-关于并发的对话/chapter.md) · [持久性](第35章-关于持久性的对话/chapter.md) · [附录](附录A-关于虚拟机监视器的对话/chapter.md)**
+**[在线阅读](https://masttf.github.io/ostep-zh-markdown/) · [下载 EPUB](https://github.com/Masttf/ostep-zh-markdown/releases/latest/download/ostep-zh.epub) · [开始阅读：前言](前言/chapter.md) · [第 1 章](第01章-关于本书的对话/chapter.md) · [虚拟化](第03章-关于虚拟化的对话/chapter.md) · [并发](第25章-关于并发的对话/chapter.md) · [持久性](第35章-关于持久性的对话/chapter.md) · [附录](附录A-关于虚拟机监视器的对话/chapter.md)**
 
-当前版本：**v1.1（全书完整版 + 在线阅读网站：前言 + 第 1—50 章 + 附录 A—G，共 58 篇 Markdown、161 张无损图表、59 份官方中文 PDF）**。在线阅读网站支持章节导航、全文搜索、深色模式与点击查看大图。
+当前版本：**v1.1（全书完整版 + 在线阅读网站 + EPUB 电子书：前言 + 第 1—50 章 + 附录 A—G，共 58 篇 Markdown、161 张无损图表、59 份官方中文 PDF）**。在线阅读网站支持章节导航、全文搜索、深色模式与点击查看大图；EPUB 3 电子书内置三级目录、MathML 公式与全部插图，适合在 Apple Books、Kindle、微信读书等设备离线阅读。
 
 ## 目录结构约定
 

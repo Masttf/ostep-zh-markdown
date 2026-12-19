@@ -1,0 +1,118 @@
+/* Clean Chinese e-book typography for OSTEP EPUB 3 */
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.75;
+  margin: 0;
+  padding: 0 0.4em;
+  word-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.35;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 1.65em;
+  margin: 2em 0 1em;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.45em;
+  margin: 1.4em 0 0.8em;
+  border-bottom: 1px solid #d8dee4;
+  padding-bottom: 0.25em;
+}
+
+h3 {
+  font-size: 1.18em;
+  margin: 1.25em 0 0.55em;
+}
+
+h4 {
+  font-size: 1.05em;
+  margin: 1em 0 0.4em;
+}
+
+p {
+  margin: 0.65em 0;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.5em 0.9em;
+  border-left: 3px solid #528b79;
+  background-color: rgba(82, 139, 121, 0.08);
+}
+
+blockquote p {
+  margin: 0.35em 0;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.25em;
+  border-radius: 3px;
+  background-color: rgba(127, 127, 127, 0.12);
+}
+
+pre {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.82em;
+  line-height: 1.5;
+  padding: 0.7em 0.85em;
+  border-radius: 4px;
+  background-color: rgba(127, 127, 127, 0.1);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 1em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.9em;
+}
+
+th, td {
+  border: 1px solid #cfd7df;
+  padding: 0.4em 0.55em;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+  background-color: rgba(127, 127, 127, 0.1);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #d8dee4;
+  margin: 1.4em 0;
+}
+
+.footnotes {
+  font-size: 0.88em;
+  margin-top: 1.5em;
+  border-top: 1px solid #d8dee4;
+  padding-top: 0.6em;
+}
